@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bala Cars – Custom paint, wraps and restyling</title>
+<meta name="claude:search" content="Website for Bala Cars, a creative custom car shop. Visitors repaint a car live by choosing a colour, browse services such as custom paint, wraps, interiors and stance, see recent builds, read the four-step process and send a quote request. Bold grotesque type on a primer-grey garage palette. Similar to a boutique car customisation studio site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primer:#d8dcda; --chalk:#eef0ed; --ink:#10231e; --muted:#4d5d58; --line:#10231e33; --glass:#10231ecc;
+  --paint:#f2b705; --on-paint:#10231e;
+  --display:'Bricolage Grotesque','Arial Black',Arial,sans-serif; --body:'Figtree',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--primer:#17211e;--chalk:#0f1816;--ink:#e8ece9;--muted:#9fb0aa;--line:#e8ece933;--glass:#0f1816dd}}
+:root[data-theme="dark"]{--primer:#17211e;--chalk:#0f1816;--ink:#e8ece9;--muted:#9fb0aa;--line:#e8ece933;--glass:#0f1816dd}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--primer);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:.95;letter-spacing:-.03em}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:800 22px var(--display);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--paint);transition:background .5s;box-shadow:inset 0 0 0 5px var(--paint),inset 0 0 0 9px var(--ink)}
+nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+@media(max-width:640px){nav a:not(.quote-link){display:none}}
+.quote-link{color:var(--ink);font-weight:600;border-bottom:2px solid var(--paint)}
+
+/* hero */
+.hero{padding:24px 0 72px}
+.hero h1{font-size:clamp(64px,15vw,210px);font-weight:800;margin:10px 0 0 -.04em}
+.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-top:26px}
+.hero-row p{font-size:clamp(19px,2vw,24px);line-height:1.4;max-width:30ch;margin:0}
+@media(max-width:760px){.hero-row{grid-template-columns:1fr;gap:20px}}
+.stage{position:relative;margin-top:40px;border-top:2px solid var(--ink);padding-top:0}
+.stage svg{display:block;width:100%;height:auto;color:var(--paint);transition:color .6s}
+.floor{height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,transparent 18px 36px);opacity:.25}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.picker b{font:600 15px var(--body)}
+.swatches{display:flex;gap:10px}
+.sw{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 2px var(--primer),0 0 0 4px transparent;transition:box-shadow .2s,transform .2s}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--primer),0 0 0 6px var(--ink);transform:scale(1.06)}
+#paintName{font:600 15px var(--body);color:var(--muted)}
+
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr 2fr;gap:40px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(40px,6vw,84px)}
+.sec-head p{margin:0;color:var(--muted);max-width:46ch;align-self:end;font-size:19px}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:16px}}
+
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:1.1fr 1.6fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline;position:relative}
+.row h3{font-size:clamp(28px,3.4vw,46px)}
+.row p{margin:0;color:var(--muted);max-width:52ch}
+.row::before{content:"";position:absolute;left:0;bottom:-1px;height:4px;width:0;background:var(--paint);transition:width .35s}
+.row:hover::before{width:100%}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:8px}}
+
+.builds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.builds{grid-template-columns:1fr}}
+.build{background:var(--chalk);display:flex;flex-direction:column}
+.build .art{background:var(--bg);padding:34px 18px 18px;color:var(--fg)}
+.build .art svg{width:100%;height:auto;display:block}
+.build .info{padding:20px 22px 24px}
+.build h3{font-size:30px;margin-bottom:6px}
+.build dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px}
+.build dt{color:var(--muted)}
+.build dd{margin:0;font-weight:500}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.steps li{padding:26px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.steps li:last-child{border-right:0;margin-right:0}
+.steps span{font:800 56px var(--display);color:var(--paint);-webkit-text-stroke:2px var(--ink);letter-spacing:-.04em}
+.steps h3{font-size:28px;margin:10px 0 8px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(2){border-right:0;margin-right:0}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps li{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}}
+
+.contact{background:var(--paint);color:var(--on-paint);transition:background .6s;border-top:0}
+.contact .sec-head p{color:inherit;opacity:.8}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:400 17px var(--body);color:#10231e;background:#ffffffd9;border:2px solid #10231e;border-radius:0;padding:14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+button.go{font:700 18px var(--display);background:#10231e;color:#f4f6f3;border:0;padding:18px 30px;cursor:pointer;justify-self:start}
+button.go:hover{background:#000}
+#sent{font-weight:600;font-size:19px;align-self:center;margin:0}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+footer{padding:36px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="car" viewBox="0 0 800 270">
+    <path fill="currentColor" d="M34 196c0-30 26-40 92-48l144-18c44-52 102-76 196-76 86 0 150 30 200 74l56 14c34 8 44 30 44 54v18H34z"/>
+    <path fill="var(--glass)" d="M300 132c36-34 82-48 148-48 62 0 112 18 150 50z"/>
+    <path d="M448 84v50" stroke="currentColor" stroke-width="10"/>
+    <rect x="28" y="190" width="744" height="20" fill="var(--ink)" opacity=".18"/>
+    <circle cx="190" cy="206" r="56" fill="var(--ink)"/><circle cx="190" cy="206" r="30" fill="var(--chalk)"/><circle cx="190" cy="206" r="10" fill="var(--ink)"/>
+    <circle cx="624" cy="206" r="56" fill="var(--ink)"/><circle cx="624" cy="206" r="30" fill="var(--chalk)"/><circle cx="624" cy="206" r="10" fill="var(--ink)"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top"><i></i>Bala Cars</a>
+    <nav><a href="#work">What we do</a><a href="#builds">Builds</a><a href="#process">Process</a><a class="quote-link" href="#quote">Get a quote</a></nav>
+  </header>
+
+  <main id="top" class="hero">
+    <h1>Bala Cars</h1>
+    <div class="hero-row">
+      <p>Custom paint, wraps and restyling for cars that deserve better than stock.</p>
+      <p>Pick a colour below. That’s the one thing we won’t decide for you.</p>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 800 270" role="img" aria-label="A coupe repainted in the selected colour"><use href="#car"/></svg>
+      <div class="floor"></div>
+    </div>
+    <div class="picker">
+      <b>Paint it</b>
+      <div class="swatches" id="swatches" role="group" aria-label="Paint colour"></div>
+      <span id="paintName" aria-live="polite"></span>
+    </div>
+  </main>
+</div>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head"><h2>What we do</h2><p>Four things, done slowly and properly. Everything is quoted after we’ve seen the car.</p></div>
+  <div class="rows">
+    <div class="row"><h3>Custom paint</h3><p>Full resprays, candy and pearl finishes, two-tones and hand-laid stripes. Panels are stripped, sealed and baked, never masked and hoped for the best.</p></div>
+    <div class="row"><h3>Wraps and paint protection</h3><p>Gloss, satin, matte and colour-shift vinyl, plus clear film on the panels that take the stones. Fully removable, so the original paint stays original.</p></div>
+    <div class="row"><h3>Interiors</h3><p>Reupholstered seats, stitched dashboards, headliners and door cards in leather or Alcantara, in the colours and patterns you choose.</p></div>
+    <div class="row"><h3>Stance and detail</h3><p>Wheels, ride height, trim finishes and lighting, then a full machine polish and ceramic coat before the car leaves.</p></div>
+  </div>
+</div></section>
+
+<section id="builds"><div class="wrap">
+  <div class="sec-head"><h2>Recent builds</h2><p>Three cars, three completely different briefs.</p></div>
+  <div class="builds">
+    <article class="build"><div class="art" style="--bg:#c9d6cf;--fg:#0e5e4f"><svg viewBox="0 0 800 270"><use href="#car"/></svg></div>
+      <div class="info"><h3>Bottle Green Hatch</h3><p style="margin:0;color:var(--muted)">A tired city hatchback, brought back with a deep pearl respray.</p>
+      <dl><dt>Work</dt><dd>Respray, gloss clear</dd><dt>Trim</dt><dd>Gold pinstripe</dd><dt>Time</dt><dd>3 weeks</dd></dl></div></article>
+    <article class="build"><div class="art" style="--bg:#e3d3d3;--fg:#c8102e"><svg viewBox="0 0 800 270"><use href="#car"/></svg></div>
+      <div class="info"><h3>Candy Crimson Sedan</h3><p style="margin:0;color:var(--muted)">Three-stage candy red over a silver base, with a black leather interior.</p>
+      <dl><dt>Work</dt><dd>Candy paint, retrim</dd><dt>Wheels</dt><dd>Gloss black, 18"</dd><dt>Time</dt><dd>5 weeks</dd></dl></div></article>
+    <article class="build"><div class="art" style="--bg:#d0d4e4;--fg:#5b3fa0"><svg viewBox="0 0 800 270"><use href="#car"/></svg></div>
+      <div class="info"><h3>Satin Violet Coupe</h3><p style="margin:0;color:var(--muted)">A colour-shift satin wrap with protection film on the front end.</p>
+      <dl><dt>Work</dt><dd>Wrap, PPF, coating</dd><dt>Lowering</dt><dd>30 mm</dd><dt>Time</dt><dd>10 days</dd></dl></div></article>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sec-head"><h2>How a build runs</h2><p>You’ll always know which step your car is on.</p></div>
+  <ol class="steps">
+    <li><span>1</span><h3>Brief</h3><p>Bring the car and a few references. We talk through colour, finish and budget.</p></li>
+    <li><span>2</span><h3>Teardown</h3><p>Trim, lights and panels come off. We document every dent and fix it before paint.</p></li>
+    <li><span>3</span><h3>Build</h3><p>Paint, wrap or retrim. You get photo updates at every stage.</p></li>
+    <li><span>4</span><h3>Handover</h3><p>Final polish, coating and a walk-round. You drive away with a care sheet.</p></li>
+  </ol>
+</div></section>
+
+<section id="quote" class="contact"><div class="wrap">
+  <div class="sec-head"><h2>Tell us about your car</h2><p>Send the details and we’ll reply with a plan and a quote.</p></div>
+  <form id="qf">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Phone or email<input name="contact" required autocomplete="email"></label>
+    <label>Car make and model<input name="car" required placeholder="e.g. Honda City 2018"></label>
+    <label>What do you want to change?<select name="job"><option>Custom paint</option><option>Wrap or paint protection</option><option>Interior</option><option>Stance and detail</option><option>Not sure yet</option></select></label>
+    <label class="full">Your idea<textarea name="idea" placeholder="Colours, finishes, cars you love"></textarea></label>
+    <button class="go" type="submit">Send quote request</button>
+    <p id="sent" role="status"></p>
+  </form>
+</div></section>
+
+<div class="wrap"><footer><span>© 2026 Bala Cars. All rights reserved.</span><span>Custom paint, wraps and restyling.</span></footer></div>
+
+<script>
+(function(){
+  var paints=[
+    {n:'Signal Yellow',f:'Gloss',c:'#f2b705',t:'#10231e'},
+    {n:'Candy Crimson',f:'Candy',c:'#c8102e',t:'#ffffff'},
+    {n:'Midnight Teal',f:'Pearl',c:'#0e5e6f',t:'#ffffff'},
+    {n:'Satin Violet',f:'Satin',c:'#5b3fa0',t:'#ffffff'},
+    {n:'Mint Chrome',f:'Gloss',c:'#3dbe8b',t:'#10231e'}
+  ];
+  var root=document.documentElement,box=document.getElementById('swatches'),label=document.getElementById('paintName');
+  function pick(i){
+    var p=paints[i];
+    root.style.setProperty('--paint',p.c);root.style.setProperty('--on-paint',p.t);
+    label.textContent=p.n+' · '+p.f;
+    Array.prototype.forEach.call(box.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+  }
+  paints.forEach(function(p,i){
+    var b=document.createElement('button');b.className='sw';b.type='button';
+    b.style.setProperty('--c',p.c);b.setAttribute('aria-label',p.n+', '+p.f);
+    b.addEventListener('click',function(){pick(i)});box.appendChild(b);
+  });
+  pick(0);
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=this.elements.name.value.split(' ')[0];
+    document.getElementById('sent').textContent='Thanks, '+n+'. We’ve got your details and will be in touch soon.';
+    this.reset();
+  });
+})();
+</script>
+</body>
+</html>
